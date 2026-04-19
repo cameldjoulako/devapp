@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: devapp
+
+  # Configuration de la base de données H2
+  datasource:
+    url: jdbc:h2:mem:devdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # Configuration JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    # Indispensable pour que data.sql attende que les tables soient créées
+    defer-datasource-initialization: true
+
+  # Pour accéder à l'interface graphique de H2 dans ton navigateur
+  h2:
+    console:
+      enabled: true
+
+  # Force l'initialisation du SQL au démarrage
+  sql:
+    init:
+      mode: always
